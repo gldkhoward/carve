@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────
+   Carve.ai — "The High-Performance Studio"
+   Color tokens, radius, typography
+   ────────────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surfaces */
+  --background: #f4f3ef;        /* slightly darker off-white parchment */
+  --canvas: #ffffff;            /* pure white "studio canvas" */
+  --foreground: #0f1115;        /* near-black ink */
+
+  /* Cards & muted surfaces */
+  --card: #ffffff;
+  --card-foreground: #0f1115;
+  --muted: #f1f0ec;
+  --muted-foreground: #5d6470;
+  --subtle: #ebe9e3;
+
+  /* Borders & rings */
+  --border: #e7e5df;
+  --input: #e7e5df;
+  --ring: #097980;
+
+  /* BGB Teal — Power Actions */
+  --primary: #097980;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e6f1f1;      /* tinted teal wash */
+  --primary-muted: #c9e0e1;
+
+  /* Accents */
+  --accent: #0f1115;
+  --accent-foreground: #ffffff;
+
+  /* Status */
+  --destructive: #b54545;
+  --destructive-foreground: #ffffff;
+
+  /* The "Carve" radius — globally curved */
+  --radius: 1.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-canvas: var(--canvas);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-muted: var(--primary-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-editorial);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
+html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ──────────────────────────────────────────────────────────
+   "Carving" loading state — horizontal teal pulse
+   ────────────────────────────────────────────────────────── */
+@keyframes carve-pulse {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0.4;
+  }
+}
+
+.carve-line {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: var(--subtle);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.carve-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--primary) 50%,
+    transparent 100%
+  );
+  animation: carve-pulse 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes teal-blink {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.teal-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--primary);
+  animation: teal-blink 1.4s ease-in-out infinite;
+}
+
+/* Subtle floating shadow for cards / containers */
+.shadow-float {
+  box-shadow:
+    0 1px 0 0 rgba(15, 17, 21, 0.02),
+    0 8px 24px -12px rgba(15, 17, 21, 0.08),
+    0 24px 48px -28px rgba(15, 17, 21, 0.1);
+}
+
+.shadow-float-lg {
+  box-shadow:
+    0 1px 0 0 rgba(15, 17, 21, 0.02),
+    0 12px 32px -16px rgba(15, 17, 21, 0.1),
+    0 40px 80px -40px rgba(15, 17, 21, 0.12);
+}
+
+/* Editorial serif tweaks for Stephen's voice */
+.font-serif {
+  font-family: var(--font-editorial), "Playfair Display", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-clean::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-clean::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-clean::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+.scrollbar-clean::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
 }
